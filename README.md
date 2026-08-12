@@ -37,28 +37,16 @@
 
 <div align="center">
 
-<img src="https://github-readme-stats.vercel.app/api?username=Lwrance13&show_icons=true&theme=tokyonight&hide_border=true&count_private=true&include_all_commits=true&cache_seconds=86400" height="180" />
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Lwrance13&theme=tokyonight&hide_border=true&layout=donut&langs_count=6&cache_seconds=86400" height="180" />
+![Followers](https://img.shields.io/github/followers/Lwrance13?style=for-the-badge&logo=github&color=0099ff&labelColor=1a1b27)
+![Stars](https://img.shields.io/github/stars/Lwrance13?style=for-the-badge&logo=github&color=ffd700&labelColor=1a1b27&affiliations=OWNER)
+![Repos](https://img.shields.io/badge/dynamic/json?style=for-the-badge&logo=github&color=00d9a3&labelColor=1a1b27&label=Public%20Repos&query=public_repos&url=https://api.github.com/users/Lwrance13)
 
 </div>
 
----
-
-## 🗂️ Top Languages
-
 <div align="center">
 
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Lwrance13&theme=tokyonight&hide_border=true&layout=compact&langs_count=8&cache_seconds=86400" width="600" />
-
-</div>
-
----
-
-## 🏆 Trophies
-
-<div align="center">
-
-<img src="https://github-profile-trophy.vercel.app/?username=Lwrance13&theme=tokyonight&no-frame=true&row=1&column=7&margin-w=5" />
+<img src="https://github-readme-stats.vercel.app/api?username=Lwrance13&show_icons=true&theme=tokyonight&hide_border=true&count_private=true&include_all_commits=true" height="180" />
+<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Lwrance13&theme=tokyonight&hide_border=true&layout=donut&langs_count=6" height="180" />
 
 </div>
 

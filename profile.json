@@ -1,0 +1,70 @@
+{
+  "username": "Lwrance13",
+  "name": "Muh. Yahya Al-Qadri",
+  "hero_lines": [
+    "MUH. YAHYA",
+    "AL-QADRI"
+  ],
+  "tagline": "Web Developer · Informatics Student",
+  "location": "Makassar, Indonesia",
+  "about": [
+    {
+      "msg": "feat: studying Informatics at Unismuh Makassar",
+      "tag": "HEAD -> main"
+    },
+    {
+      "msg": "feat: building web apps with Laravel, TypeScript & Tailwind"
+    },
+    {
+      "msg": "feat: shipping mobile apps with Flutter / Dart"
+    },
+    {
+      "msg": "research: AI, conformal prediction & distributed systems"
+    },
+    {
+      "msg": "chore: learning something new every single day"
+    },
+    {
+      "msg": "init: hello world from Makassar, Indonesia"
+    }
+  ],
+  "tools": [
+    "Laravel",
+    "Flutter",
+    "Tailwind CSS",
+    "Node.js",
+    "Git",
+    "VS Code"
+  ],
+  "projects": [
+    {
+      "repo": "Lwrance13/myavoice",
+      "name": "myavoice"
+    },
+    {
+      "repo": "Lwrance13/avdl-backend",
+      "name": "avdl-backend",
+      "description": "FastAPI service serving a Random Forest traffic-density classifier."
+    },
+    {
+      "repo": "Lwrance13/avdl-dashboard",
+      "name": "avdl-dashboard",
+      "description": "Flutter app for the AVDL study: predictions, vehicle counts, trends and SHAP insights."
+    },
+    {
+      "repo": "Lwrance13/Klp8-Booking-Charger-Kendaraan-Listrik-Pesan-slot-pengisian-daya-antre-bayar-dan-pantau-dayanya.",
+      "name": "ev-charger-booking",
+      "description": "Book EV charging slots: queue, pay and monitor charging power."
+    }
+  ],
+  "links": [
+    {
+      "title": "GitHub",
+      "url": "https://github.com/Lwrance13"
+    },
+    {
+      "title": "Portfolio",
+      "url": "https://github.com/Lwrance13/Responsive-Portofolio"
+    }
+  ]
+}

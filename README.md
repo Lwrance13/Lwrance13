@@ -1,69 +1,27 @@
 <div align="center">
 
-# 👋 Hey Everyone, I'm Yahya!
+<img src="./assets/hero.svg" width="100%" alt="Muh. Yahya Al-Qadri, drawn in red squares"/>
 
-## 🌟 Welcome to My GitHub Universe!
+<img src="./assets/about.svg" width="100%" alt="About Muh. Yahya Al-Qadri, as a git log"/>
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=00D9FF&center=true&vCenter=true&width=500&lines=Muh.+Yahya+Al-Qadri;Developer+%7C+Learner+%7C+Creator;Always+Learning+New+Things!" alt="Typing SVG" />
+<img src="./assets/stack.svg" width="100%" alt="Languages and tools"/>
 
-![Profile Views](https://komarev.com/ghpvc/?username=Lwrance13&color=0099ff&style=flat)
+<img src="./assets/stats.svg" width="100%" alt="Commits, pull requests, issues, stars, repositories and languages"/>
 
-</div>
+<img src="./assets/streak.svg" width="100%" alt="A year of contributions with the longest streak lit"/>
 
----
+<img src="./assets/projects-title.svg" width="100%" alt="Projects"/>
 
-- 💻 Building useful applications
-- 📚 Focused on learning and improving every day
-- 🎯 Enjoy working on a variety of projects
-- 🤝 Open to collaboration
-- 🏫 Student at Universitas Muhammadiyah Makassar | Web Developer
+<a href="https://github.com/Lwrance13/myavoice"><img src="./assets/repo-0.svg" width="49%" alt="myavoice"/></a> <a href="https://github.com/Lwrance13/avdl-backend"><img src="./assets/repo-1.svg" width="49%" alt="avdl-backend"/></a>
+<br/>
+ <a href="https://github.com/Lwrance13/avdl-dashboard"><img src="./assets/repo-2.svg" width="49%" alt="avdl-dashboard"/></a> <a href="https://github.com/Lwrance13/Klp8-Booking-Charger-Kendaraan-Listrik-Pesan-slot-pengisian-daya-antre-bayar-dan-pantau-dayanya."><img src="./assets/repo-3.svg" width="49%" alt="ev-charger-booking"/></a>
 
----
+<img src="./assets/contact-title.svg" width="100%" alt="Contact"/>
 
-## 🔗 Connect With Me
+<a href="https://github.com/Lwrance13"><img src="./assets/link-0.svg" width="200" alt="GitHub"/></a> <a href="https://github.com/Lwrance13/Responsive-Portofolio"><img src="./assets/link-1.svg" width="200" alt="Portfolio"/></a>
 
-<div align="center">
-
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Lwrance13)
-[![Gmail](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:your-email@gmail.com)
-[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/your-instagram)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/your-linkedin)
+<img src="./assets/push.svg" width="100%" alt="git push origin main: everything up-to-date"/>
 
 </div>
 
----
-
-## 📊 GitHub Stats
-
-<div align="center">
-
-![Followers](https://img.shields.io/github/followers/Lwrance13?style=for-the-badge&logo=github&color=0099ff&labelColor=1a1b27)
-![Stars](https://img.shields.io/github/stars/Lwrance13?style=for-the-badge&logo=github&color=ffd700&labelColor=1a1b27&affiliations=OWNER)
-![Repos](https://img.shields.io/badge/dynamic/json?style=for-the-badge&logo=github&color=00d9a3&labelColor=1a1b27&label=Public%20Repos&query=public_repos&url=https://api.github.com/users/Lwrance13)
-
-</div>
-
-<div align="center">
-
-<img src="https://github-readme-stats.vercel.app/api?username=Lwrance13&show_icons=true&theme=tokyonight&hide_border=true&count_private=true&include_all_commits=true" height="180" />
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Lwrance13&theme=tokyonight&hide_border=true&layout=donut&langs_count=6" height="180" />
-
-</div>
-
----
-
-## 📈 Contribution Graph
-
-<div align="center">
-
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=Lwrance13&theme=tokyo-night&hide_border=true&area=true" />
-
-</div>
-
----
-
-<div align="center">
-
-⭐ **Jangan lupa star repo yang kamu suka!** ⭐
-
-</div>
+<!-- Assets are regenerated daily by .github/workflows/update-readme.yml. Edit profile.json to change the content. -->

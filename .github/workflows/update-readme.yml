@@ -25,7 +25,8 @@ jobs:
       - run: pip install pillow
       - run: python scripts/generate.py
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Optional PAT secret includes private contributions; falls back to the Actions token.
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
       - name: Commit changes
         run: |
           git config user.name "github-actions[bot]"

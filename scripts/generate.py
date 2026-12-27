@@ -33,7 +33,7 @@ PURPLE = "#7a5cff"
 TEXT = "#e8f7ff"
 MUTED = "#8a85b8"
 OFF = "#1a1538"
-HEAT = ["#150f2e", "#3b1c6e", "#8a2be2", MAGENTA, CYAN]
+HEAT = ["#10241a", "#0b5e2a", "#11a33b", "#22dd44", "#39ff14"]
 RAINBOW = [RED, "#ff8a00", YELLOW, GREEN, CYAN, PURPLE, MAGENTA, RED]
 FONT = "ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace"
 
@@ -565,9 +565,10 @@ def streak(user):
             last_month = first[5:7]
         for day in week["contributionDays"]:
             dow = dt.date.fromisoformat(day["date"]).isoweekday() % 7
-            color, extra = HEAT[levels.get(day["contributionLevel"], 0)], ""
+            level = levels.get(day["contributionLevel"], 0)
+            color, extra = HEAT[level], ' filter="url(#glow)"' if level == 4 else ""
             if boss and day["date"] == boss["date"]:
-                color, extra = YELLOW, f' filter="url(#glow)" stroke="#ffffff" stroke-width="1"'
+                color, extra = HEAT[4], ' filter="url(#glow)" stroke="#ffffff" stroke-width="1.5"'
             body.append(sq(x0 + wi * step, y0 + dow * step, cell, color, 0.4 + wi * 0.025 + dow * 0.01, None, extra))
     for i, label in ((1, "MON"), (3, "WED"), (5, "FRI")):
         body.append(text(x0 - 8, y0 + i * step + 9, label, 9, MUTED, 0.3, anchor="end"))
@@ -584,8 +585,8 @@ def streak(user):
         body.append(text(x0 + 22, by, f"MAX COMBO {fmt(best[0])} → {fmt(best[-1])}", 10, MUTED, 2.0))
     if boss:
         bx = x0 + 330
-        body.append(sq(bx, by - 10, 11, YELLOW, 2.1, None, ' stroke="#ffffff" stroke-width="1"'))
-        body.append(text(bx + 18, by, f'BOSS DAY {fmt(boss["date"])} · <tspan fill="{YELLOW}">{boss["contributionCount"]} HITS</tspan>', 10, MUTED, 2.1))
+        body.append(sq(bx, by - 10, 11, HEAT[4], 2.1, None, ' stroke="#ffffff" stroke-width="1.5"'))
+        body.append(text(bx + 18, by, f'BOSS DAY {fmt(boss["date"])} · <tspan fill="{GREEN}">{boss["contributionCount"]} HITS</tspan>', 10, MUTED, 2.1))
     lx = W - 30 - 5 * 15 - 70
     body.append(text(lx, by, "LOW", 10, MUTED, 2.0))
     for k, color in enumerate(HEAT):

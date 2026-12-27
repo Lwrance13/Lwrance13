@@ -3,11 +3,13 @@
 Usage: GITHUB_TOKEN=... python scripts/generate.py
 """
 import colorsys
+import hashlib
 import datetime as dt
 import io
 import json
 import math
 import os
+import re
 import urllib.request
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -33,7 +35,7 @@ PURPLE = "#7a5cff"
 TEXT = "#e8f7ff"
 MUTED = "#8a85b8"
 OFF = "#1a1538"
-HEAT = ["#10241a", "#0b5e2a", "#11a33b", "#22dd44", "#39ff14"]
+HEAT = ["#0e1f18", "#0b6b3f", "#00a85e", "#00e283", "#00ff9c"]
 RAINBOW = [RED, "#ff8a00", YELLOW, GREEN, CYAN, PURPLE, MAGENTA, RED]
 FONT = "ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace"
 
@@ -98,7 +100,10 @@ SPRITES = {
     "book": [".gggggg.", "gwwwwwwg", "gwggggwg", "gwwwwwwg", "gwggwwwg", "gwwwwwwg", ".gggggg.", "........"],
     "heart": [".rr..rr.", "rrrrrrrr", "rwrrrrrr", "rrrrrrrr", ".rrrrrr.", "..rrrr..", "...rr...", "........"],
     "bolt": ["....cc..", "...cc...", "..cc....", ".cccccc.", "....cc..", "...cc...", "..cc....", "........"],
-    "ship": ["..cc......", "..ccc.....", "mmcccccw..", "wmcccccccw", "mmcccccw..", "..ccc.....", "..cc......"],
+    "invader_a": ["..x.....x..", "...x...x...", "..xxxxxxx..", ".xx.xxx.xx.", "xxxxxxxxxxx", "x.xxxxxxx.x", "x.x.....x.x", "...xx.xx..."],
+    "invader_b": ["..x.....x..", "x..x...x..x", "x.xxxxxxx.x", "xxx.xxx.xxx", "xxxxxxxxxxx", ".xxxxxxxxx.", "..x.....x..", ".x.......x."],
+    "runner_a": ["...xx...", "...xx...", "..xxxx..", ".x.xx.x.", "...xx...", "..x..x..", ".x....x.", "........"],
+    "runner_b": ["...xx...", "...xx...", "..xxxx..", "..xxx.x.", ".x.xx...", "...xx...", "..x.x...", "........"],
 }
 
 
@@ -331,6 +336,12 @@ def sprite(name, x, y, px, d=None):
     return f"<g{anim}>{''.join(cells)}</g>"
 
 
+def px_rects(rows, px):
+    """Uncoloured pixel rects so a <use> can set the fill."""
+    return [f'<rect x="{c * px}" y="{r * px}" width="{px}" height="{px}"/>'
+            for r, row in enumerate(rows) for c, ch in enumerate(row) if ch != "."]
+
+
 def seg_bar(x, y, n, filled, seg_w, h, gap, color_fn, d0, step=0.03):
     return "".join(
         sq(x + i * (seg_w + gap), y, seg_w, color_fn(i) if i < filled else OFF, d0 + i * step, h)
@@ -535,27 +546,48 @@ def streak(user):
             break
         current += 1
 
-    cell, step, x0, y0 = 11, 14.6, 52, 126
-    body = [header("hb", "BATTLE LOG", "SYS.04 // 365 DAYS")]
-    body.append(text(30, 80,
-                     f'MAX COMBO <tspan fill="{YELLOW}" font-weight="800">x{best_len}</tspan>   '
-                     f'CURRENT COMBO <tspan fill="{CYAN}" font-weight="800">x{current}</tspan>   '
-                     f'TOTAL HITS <tspan fill="{MAGENTA}" font-weight="800">{cal["totalContributions"]:,}</tspan>',
-                     13, MUTED, 0.3, extra=' letter-spacing="1"'))
-
-    ship = sprite("ship", 0, 0, 2)
-    trail = "".join(f'<rect x="{-6 - i * 7}" y="6" width="5" height="2" fill="{hue(i / 8)}" opacity="{1 - i / 8:.2f}"/>' for i in range(8))
-    body.append(
-        f'<g><g transform="translate(0 {y0 - 32})">{trail}{ship}</g>'
-        f'<animateTransform attributeName="transform" type="translate" from="-40 0" to="{W + 60} 0" dur="7s" repeatCount="indefinite"/></g>'
+    neon = HEAT[4]
+    cell, step, x0, y0 = 11, 14.6, 52, 140
+    css = (
+        ".fa{animation:fa .6s steps(1) infinite}.fb{animation:fb .6s steps(1) infinite}"
+        ".ra{animation:fa .3s steps(1) infinite}.rb{animation:fb .3s steps(1) infinite}"
+        "@keyframes fa{0%{opacity:1}50%{opacity:0}}@keyframes fb{0%{opacity:0}50%{opacity:1}}"
+        ".pw{opacity:0;animation:pw 2.4s steps(3) infinite}@keyframes pw{0%{opacity:0}40%{opacity:.7}80%{opacity:0}}"
+        ".hit{opacity:0;animation:hit 1.6s steps(1) infinite}"
+        "@keyframes hit{0%{opacity:.95}10%{opacity:0}20%{opacity:.95}30%{opacity:0}}"
     )
+    body = [
+        header("hb", "BATTLE LOG", "SYS.04 // 365 DAYS"),
+        "<defs>"
+        + "".join(f'<g id="{fid}">{"".join(px_rects(rows, 2))}</g>' for fid, rows in (
+            ("inv-a", SPRITES["invader_a"]), ("inv-b", SPRITES["invader_b"]),
+            ("run-a", SPRITES["runner_a"]), ("run-b", SPRITES["runner_b"])))
+        + f'<linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{neon}" stop-opacity="0"/>'
+        f'<stop offset=".85" stop-color="{neon}" stop-opacity=".35"/><stop offset="1" stop-color="#ffffff" stop-opacity=".9"/></linearGradient>'
+        "</defs>",
+        text(30, 80,
+             f'MAX COMBO <tspan fill="{neon}" font-weight="800">x{best_len}</tspan>   '
+             f'CURRENT COMBO <tspan fill="{neon}" font-weight="800">x{current}</tspan>   '
+             f'TOTAL HITS <tspan fill="{neon}" font-weight="800">{cal["totalContributions"]:,}</tspan>',
+             13, MUTED, 0.3, extra=' letter-spacing="1"'),
+    ]
+
+    # Space-invader squad marching above the grid.
+    squad = []
+    for k in range(7):
+        squad.append(f'<g transform="translate({x0 + k * 46} 94)" fill="{HEAT[3] if k % 2 else neon}">'
+                     f'<use xlink:href="#inv-a" class="fa"/><use xlink:href="#inv-b" class="fb"/></g>')
+    march = list(range(0, 400, 10))
+    values = ";".join(f"{v} 0" for v in march + march[::-1])
+    body.append(f'<g>{"".join(squad)}<animateTransform attributeName="transform" type="translate" values="{values}" '
+                f'dur="{len(march) * 0.36:.1f}s" calcMode="discrete" repeatCount="indefinite"/></g>')
 
     boss = max(days, key=lambda d: d["contributionCount"]) if days else None
     if boss and boss["contributionCount"] == 0:
         boss = None
     best_set = set(best)
     best_weeks = [wi for wi, w in enumerate(weeks) if any(d["date"] in best_set for d in w["contributionDays"])]
-    last_month = None
+    last_month, overlays, n_top = None, [], 0
     for wi, week in enumerate(weeks):
         first = week["contributionDays"][0]["date"]
         if first[5:7] != last_month:
@@ -565,34 +597,50 @@ def streak(user):
             last_month = first[5:7]
         for day in week["contributionDays"]:
             dow = dt.date.fromisoformat(day["date"]).isoweekday() % 7
+            x, y = x0 + wi * step, y0 + dow * step
             level = levels.get(day["contributionLevel"], 0)
-            color, extra = HEAT[level], ' filter="url(#glow)"' if level == 4 else ""
+            body.append(sq(x, y, cell, HEAT[level], 0.4 + wi * 0.025 + dow * 0.01, None, ' filter="url(#glow)"' if level == 4 else ""))
             if boss and day["date"] == boss["date"]:
-                color, extra = HEAT[4], ' filter="url(#glow)" stroke="#ffffff" stroke-width="1.5"'
-            body.append(sq(x0 + wi * step, y0 + dow * step, cell, color, 0.4 + wi * 0.025 + dow * 0.01, None, extra))
+                overlays.append(f'<rect x="{x - 1.5}" y="{y - 1.5}" width="{cell + 3}" height="{cell + 3}" fill="none" stroke="#ffffff" stroke-width="1.5"/>'
+                                f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" fill="#ffffff" class="hit"/>')
+            elif level >= 3:
+                # Power-up shimmer, staggered so the grid twinkles.
+                overlays.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" fill="#eafff4" class="pw" '
+                                f'style="animation-delay:{(n_top * 0.37) % 2.4 + 2:.2f}s"/>')
+                n_top += 1
+    body.extend(overlays)
+    grid_w = len(weeks) * step
+    body.append(f'<rect x="{x0 - 40}" y="{y0 - 2}" width="40" height="{7 * step}" fill="url(#beam)" pointer-events="none">'
+                f'<animate attributeName="x" values="{x0 - 40};{x0 + grid_w - 40}" dur="4s" begin="1.5s" repeatCount="indefinite"/>'
+                f'<animate attributeName="opacity" values="0;1" dur="0.1s" begin="1.5s" fill="freeze"/></rect>')
     for i, label in ((1, "MON"), (3, "WED"), (5, "FRI")):
         body.append(text(x0 - 8, y0 + i * step + 9, label, 9, MUTED, 0.3, anchor="end"))
 
     fmt = lambda s: dt.date.fromisoformat(s).strftime("%d %b %Y").upper()
-    combo_y = y0 + 7 * step + 4
+    combo_y = y0 + 7 * step + 20
     if best_weeks:
         bx0, bx1 = x0 + best_weeks[0] * step, x0 + best_weeks[-1] * step + cell
-        body.append(f'<rect x="{bx0:.1f}" y="{combo_y}" width="0" height="5" fill="{YELLOW}" filter="url(#glow)">'
-                    f'<animate attributeName="width" begin="1s" dur="1.2s" fill="freeze" values="0;{bx1 - bx0:.1f}"/></rect>')
-    by = combo_y + 26
+        body.append(f'<rect x="{bx0:.1f}" y="{combo_y}" width="{bx1 - bx0:.1f}" height="5" fill="{HEAT[1]}"/>')
+        body.append(f'<rect x="{bx0:.1f}" y="{combo_y}" width="0" height="5" fill="{neon}" filter="url(#glow)">'
+                    f'<animate attributeName="width" values="0;{bx1 - bx0:.1f}" dur="5s" repeatCount="indefinite"/></rect>')
+        # Pixel runner sprinting along the combo bar.
+        body.append(f'<g><g transform="translate(0 {combo_y - 17})" fill="{neon}"><use xlink:href="#run-a" class="ra"/>'
+                    f'<use xlink:href="#run-b" class="rb"/></g><animateTransform attributeName="transform" type="translate" '
+                    f'values="{bx0 - 8:.1f} 0;{bx1 - 8:.1f} 0" dur="5s" repeatCount="indefinite"/></g>')
+    by = combo_y + 28
     if best:
-        body.append(f'<rect x="{x0}" y="{by - 8}" width="16" height="5" fill="{YELLOW}" class="f" {delay(2.0)}/>')
+        body.append(f'<rect x="{x0}" y="{by - 8}" width="16" height="5" fill="{neon}" class="f" {delay(2.0)}/>')
         body.append(text(x0 + 22, by, f"MAX COMBO {fmt(best[0])} → {fmt(best[-1])}", 10, MUTED, 2.0))
     if boss:
         bx = x0 + 330
-        body.append(sq(bx, by - 10, 11, HEAT[4], 2.1, None, ' stroke="#ffffff" stroke-width="1.5"'))
-        body.append(text(bx + 18, by, f'BOSS DAY {fmt(boss["date"])} · <tspan fill="{GREEN}">{boss["contributionCount"]} HITS</tspan>', 10, MUTED, 2.1))
+        body.append(sq(bx, by - 10, 11, neon, 2.1, None, ' stroke="#ffffff" stroke-width="1.5"'))
+        body.append(text(bx + 18, by, f'BOSS DAY {fmt(boss["date"])} · <tspan fill="{neon}">{boss["contributionCount"]} HITS</tspan>', 10, MUTED, 2.1))
     lx = W - 30 - 5 * 15 - 70
     body.append(text(lx, by, "LOW", 10, MUTED, 2.0))
     for k, color in enumerate(HEAT):
         body.append(sq(lx + 30 + k * 15, by - 10, 11, color, 2.05 + k * 0.05))
     body.append(text(lx + 30 + 5 * 15 + 4, by, "HIGH", 10, MUTED, 2.3))
-    return svg(W, by + 24, "".join(body), title="Battle log: a year of contributions with the max combo lit")
+    return svg(W, by + 24, "".join(body), css, title="Battle log: a year of contributions as a 32-bit arcade stage")
 
 
 def title_bar(gid, label, sub):
@@ -699,6 +747,16 @@ def main():
     for i, link in enumerate(CONFIG["links"]):
         write(f"link-{i}.svg", link_card(link["title"], i))
     write("footer.svg", footer(st))
+    bust_cache()
+
+
+def bust_cache():
+    """Version asset URLs by content hash so GitHub's image cache refreshes when panels change."""
+    digest = hashlib.sha1(b"".join(p.read_bytes() for p in sorted(OUT.glob("*.svg")))).hexdigest()[:10]
+    readme = ROOT / "README.md"
+    content = re.sub(r"(\./assets/[\w-]+\.svg)(\?v=\w+)?", rf"\1?v={digest}", readme.read_text(encoding="utf-8"))
+    readme.write_text(content, encoding="utf-8")
+    print(f"README asset version {digest}")
 
 
 if __name__ == "__main__":

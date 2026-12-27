@@ -5,27 +5,33 @@
     "MUH. YAHYA",
     "AL-QADRI"
   ],
-  "tagline": "Web Developer · Informatics Student",
+  "class": "Web Developer",
+  "guild": "Unismuh Makassar",
   "location": "Makassar, Indonesia",
-  "about": [
+  "quests": [
     {
-      "msg": "feat: studying Informatics at Unismuh Makassar",
-      "tag": "HEAD -> main"
+      "status": "ACTIVE",
+      "text": "Studying Informatics at Universitas Muhammadiyah Makassar"
     },
     {
-      "msg": "feat: building web apps with Laravel, TypeScript & Tailwind"
+      "status": "ACTIVE",
+      "text": "Building web apps with Laravel, TypeScript & Tailwind"
     },
     {
-      "msg": "feat: shipping mobile apps with Flutter / Dart"
+      "status": "ACTIVE",
+      "text": "Shipping mobile apps with Flutter / Dart"
     },
     {
-      "msg": "research: AI, conformal prediction & distributed systems"
+      "status": "ACTIVE",
+      "text": "Researching AI, conformal prediction & distributed systems"
     },
     {
-      "msg": "chore: learning something new every single day"
+      "status": "DAILY",
+      "text": "Learning something new every single day"
     },
     {
-      "msg": "init: hello world from Makassar, Indonesia"
+      "status": "DONE",
+      "text": "Spawned in Makassar, Indonesia"
     }
   ],
   "tools": [
@@ -64,7 +70,13 @@
     },
     {
       "title": "Portfolio",
-      "url": "https://github.com/Lwrance13/Responsive-Portofolio"
+      "url": "https://lwrance13.github.io/yahya-portfolio/"
     }
+  ],
+  "avatar_crop": [
+    0.2,
+    0.0,
+    0.8,
+    0.6
   ]
 }

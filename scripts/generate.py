@@ -742,12 +742,34 @@ def main():
     write("streak.svg", streak(user))
     write("stage-title.svg", title_bar("ht", "STAGE SELECT", "CHOOSE YOUR MISSION"))
     write("coop-title.svg", title_bar("hm", "CO-OP MODE", "PRESS A BUTTON TO CONNECT"))
+    for stale in [*OUT.glob("repo-*.svg"), *OUT.glob("link-*.svg")]:
+        stale.unlink()
     for i, project in enumerate(CONFIG["projects"]):
         write(f"repo-{i}.svg", repo_card(project, fetch_repo(project["repo"]), i))
     for i, link in enumerate(CONFIG["links"]):
         write(f"link-{i}.svg", link_card(link["title"], i))
+    fill_readme()
     write("footer.svg", footer(st))
     bust_cache()
+
+
+def fill_readme():
+    """Rebuild the project and contact blocks in README.md from profile.json."""
+    cards = []
+    for i, p in enumerate(CONFIG["projects"]):
+        url = p.get("url") or f"https://github.com/{p['repo']}"
+        cards.append(f'<a href="{esc(url)}"><img src="./assets/repo-{i}.svg" width="49%" alt="{esc(p["name"])}"/></a>')
+        if i % 2 == 1 and i < len(CONFIG["projects"]) - 1:
+            cards.append("<br/>")
+    links = [f'<a href="{esc(l["url"])}"><img src="./assets/link-{i}.svg" width="200" alt="{esc(l["title"])}"/></a>'
+             for i, l in enumerate(CONFIG["links"])]
+    readme = ROOT / "README.md"
+    content = readme.read_text(encoding="utf-8")
+    for key, lines in (("projects", cards), ("links", links)):
+        content = re.sub(rf"<!-- {key}:start -->.*?<!-- {key}:end -->",
+                         lambda _m, k=key, ls=lines: f"<!-- {k}:start -->\n" + "\n".join(ls) + f"\n<!-- {k}:end -->",
+                         content, flags=re.S)
+    readme.write_text(content, encoding="utf-8")
 
 
 def bust_cache():

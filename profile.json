@@ -23,7 +23,7 @@
     },
     {
       "status": "ACTIVE",
-      "text": "Researching AI, conformal prediction & distributed systems"
+      "text": "Publishing AI research: IDEA HCI 2027 traffic prediction paper"
     },
     {
       "status": "DAILY",
@@ -44,6 +44,22 @@
   ],
   "projects": [
     {
+      "repo": "Lwrance13/yahya-portfolio",
+      "name": "yahya-portfolio",
+      "description": "Animated personal portfolio built with HTML/CSS/JS, GSAP and Lenis.",
+      "url": "https://yahya-portfolio-ten.vercel.app"
+    },
+    {
+      "repo": "Lwrance13/idea-hci-1571390478-reproducibility",
+      "name": "idea-hci-2027-research",
+      "description": "Research code & audited evidence for an IDEA HCI 2027 traffic prediction paper."
+    },
+    {
+      "repo": "Lwrance13/WEB-SEKOLAH-SMA-9-TAKALAR",
+      "name": "web-sma-9-takalar",
+      "description": "School website for SMA Negeri 9 Takalar: public site and admin panel in Laravel Blade."
+    },
+    {
       "repo": "Lwrance13/myavoice",
       "name": "myavoice"
     },
@@ -56,11 +72,6 @@
       "repo": "Lwrance13/avdl-dashboard",
       "name": "avdl-dashboard",
       "description": "Flutter app for the AVDL study: predictions, vehicle counts, trends and SHAP insights."
-    },
-    {
-      "repo": "Lwrance13/Klp8-Booking-Charger-Kendaraan-Listrik-Pesan-slot-pengisian-daya-antre-bayar-dan-pantau-dayanya.",
-      "name": "ev-charger-booking",
-      "description": "Book EV charging slots: queue, pay and monitor charging power."
     }
   ],
   "links": [
@@ -70,7 +81,7 @@
     },
     {
       "title": "Portfolio",
-      "url": "https://lwrance13.github.io/yahya-portfolio/"
+      "url": "https://yahya-portfolio-ten.vercel.app"
     }
   ],
   "avatar_crop": [
